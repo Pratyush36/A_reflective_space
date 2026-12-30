@@ -1,0 +1,1098 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STILL. — Rest. Reflect. Return.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #080D25;
+  --navy-light: #111936;
+  --violet: #B9A1FF;
+  --gold: #E9D49A;
+  --white: #F5F3FF;
+  --muted: #AAA8C2;
+  --border: rgba(211,195,255,.15);
+  --green: #39ff9c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.65;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+.glow {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .13;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow.one {
+  background: #7954ff;
+  top: -120px;
+  left: -100px;
+}
+
+.glow.two {
+  background: #d4a84e;
+  right: -120px;
+  bottom: -100px;
+}
+
+/* MAIN CENTRED LAYOUT */
+
+.container {
+  width: min(100% - 40px, 800px);
+  margin-inline: auto;
+  padding: 28px 0 65px;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 65px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 5px;
+  color: var(--white);
+}
+
+.header-note {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+main {
+  width: 100%;
+}
+
+/* HERO */
+
+.hero {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 55px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.15;
+  font-weight: 500;
+  margin: 0 auto 18px;
+  max-width: 700px;
+}
+
+.hero h1 span {
+  color: var(--violet);
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 570px;
+  margin: 0 auto;
+}
+
+.code-note {
+  width: 100%;
+  max-width: 610px;
+  margin: 28px auto 0;
+  padding: 20px 24px;
+  text-align: left;
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--violet);
+  border-radius: 12px;
+  color: #D9D1F6;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.9;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* SECTIONS */
+
+.section-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.card {
+  width: 100%;
+  max-width: 800px;
+  min-width: 0;
+  padding: clamp(22px, 4vw, 34px);
+  background: rgba(17,25,54,.78);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.12);
+}
+
+.section-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(23px, 4vw, 28px);
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  color: #D8D3EB;
+  font-size: 12px;
+  margin: 17px 0 7px;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  background: rgba(4,8,25,.7);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--white);
+  outline: none;
+  font-size: 13px;
+  transition: .25s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(185,161,255,.09);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #77758E;
+}
+
+textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+select option {
+  background: var(--navy);
+}
+
+/* BUTTONS */
+
+.button-row, .music-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button, .music-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.primary-btn {
+  background: var(--violet);
+  color: #17112D;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(185,161,255,.3);
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,.045);
+  border-color: var(--border);
+  color: var(--white);
+}
+
+.secondary-btn:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* JOURNAL */
+
+.entry {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.entry-date {
+  color: var(--gold);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.entry p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.entry strong {
+  color: var(--white);
+}
+
+.delete-btn {
+  min-height: 32px;
+  padding: 6px 11px;
+  margin-top: 9px;
+  color: #ffaaa9;
+  border: 1px solid rgba(255,120,120,.2);
+  background: rgba(255,100,100,.06);
+}
+
+.empty-state {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+.quote {
+  width: 100%;
+  text-align: center;
+  padding: 35px 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 4vw, 31px);
+  color: var(--gold);
+}
+
+/* MUSIC SECTION — GREEN TIME PORTAL */
+
+.music-content {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  margin-top: 25px;
+  padding: clamp(18px, 4vw, 27px);
+  border-radius: 15px;
+  border: 1px solid rgba(57,255,156,.25);
+  background:
+    radial-gradient(ellipse at center, rgba(12,95,54,.25), transparent 65%),
+    linear-gradient(145deg, #061b16, #03100e 65%, #071c16);
+  box-shadow: inset 0 0 35px rgba(57,255,156,.04);
+}
+
+.music-content[hidden] {
+  display: none;
+}
+
+.music-content::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px solid rgba(57,255,156,.2);
+  outline: 1px dashed rgba(57,255,156,.22);
+  outline-offset: 12px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.music-content::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 5px,
+    rgba(57,255,156,.025) 6px
+  );
+  pointer-events: none;
+}
+
+.music-content.portal-active::before {
+  opacity: 1;
+  animation: timeRing 12s linear infinite;
+}
+
+.music-content.portal-active {
+  animation: portalGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes timeRing {
+  from {
+    transform: translate(-50%,-50%) rotate(0deg) scale(.8);
+  }
+  to {
+    transform: translate(-50%,-50%) rotate(360deg) scale(1.08);
+  }
+}
+
+@keyframes portalGlow {
+  from {
+    box-shadow:
+      inset 0 0 25px rgba(57,255,156,.04),
+      0 0 12px rgba(57,255,156,.08);
+  }
+  to {
+    box-shadow:
+      inset 0 0 55px rgba(57,255,156,.12),
+      0 0 30px rgba(57,255,156,.18);
+  }
+}
+
+.music-content h3 {
+  color: #aaffd0;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  text-shadow: 0 0 15px rgba(57,255,156,.35);
+}
+
+.music-content .subtitle {
+  color: #91bca6;
+}
+
+.music-content label {
+  color: #aaffd0;
+}
+
+.music-content input {
+  background: rgba(0,12,8,.8);
+  border-color: rgba(57,255,156,.25);
+  color: #e2ffed;
+}
+
+.music-content input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 15px rgba(57,255,156,.15);
+}
+
+.music-content .secondary-btn,
+.music-content .music-link {
+  color: #aaffd0;
+  border-color: rgba(57,255,156,.3);
+  background: rgba(57,255,156,.06);
+}
+
+.music-content .secondary-btn:hover,
+.music-content .music-link:hover {
+  color: #03150c;
+  background: var(--green);
+  box-shadow: 0 0 20px rgba(57,255,156,.4);
+}
+
+.song-search-panel, .featured-song {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.featured-song {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(57,255,156,.2);
+}
+
+.suggestion-heading {
+  color: #aaffd0;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.music-content .song-suggestion {
+  min-height: 38px;
+  background: rgba(57,255,156,.045);
+  border: 1px solid rgba(57,255,156,.2);
+  color: #b5ffda;
+  font-size: 11px;
+}
+
+.music-content .song-suggestion:hover {
+  background: rgba(57,255,156,.16);
+}
+
+.chime-area {
+  text-align: center;
+  padding: 15px 0 5px;
+}
+
+.chime-start {
+  padding: 13px 22px;
+  border-color: rgba(185,161,255,.45);
+}
+
+.music-status {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  width: 100%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-top: 45px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 30px);
+    padding-top: 20px;
+  }
+
+  header {
+    margin-bottom: 45px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .header-note {
+    max-width: 150px;
+    font-size: 9px;
+  }
+
+  .hero {
+    margin-bottom: 38px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .code-note {
+    padding: 16px;
+    font-size: 10px;
+  }
+
+  .section-grid {
+    gap: 16px;
+  }
+
+  .card {
+    padding: 21px 18px;
+    border-radius: 14px;
+  }
+
+  .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
+
+  .music-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .music-panel > * {
+    width: 100%;
+    text-align: center;
+  }
+
+  .suggestion-list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .suggestion-list button {
+    width: 100%;
+  }
+
+  .music-content::before {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .card {
+    padding: 18px 14px;
+  }
+
+  h1 {
+    font-size: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div class="container">
+
+<header>
+  <div class="logo">STILL.</div>
+  <div class="header-note">A space to return to yourself</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">A personal space for ambitious minds</div>
+
+  <h1>Ambition needs room to <span>breathe.</span></h1>
+
+  <p class="hero-description">
+    A place to pause between deadlines, understand your thoughts,
+    and return to the things that matter. Discipline and ambition,
+    without forgetting to be human.
+  </p>
+
+  <div class="code-note">while semester_not_over:
+    study()
+    procrastinate()
+    reality_check()
+    reset_mind()
+    get_back_to_work()
+
+    if deadline == "tomorrow":
+        panic()
+        whatever_happens_happens()
+    else:
+        sleep()
+
+# Rest. Reflect. Return stronger.
+write_journal += 1</div>
+</section>
+
+<div class="section-grid">
+
+<section class="card">
+  <div class="section-number">01 / ACADEMIC INTENTIONS</div>
+  <h2 class="section-title">What matters today?</h2>
+  <p class="subtitle">Give your attention a direction.</p>
+
+  <label for="goal">Today's goal</label>
+  <input id="goal" type="text" placeholder="What would you like to accomplish?">
+
+  <label for="priority">Your main priority</label>
+  <input id="priority" type="text" placeholder="The one thing that matters most...">
+
+  <label for="intention">A small intention</label>
+  <input id="intention" type="text" placeholder="How do you want to approach today?">
+</section>
+
+<section class="card">
+  <div class="section-number">02 / CURRENT PERSPECTIVE</div>
+  <h2 class="section-title">Where are you right now?</h2>
+  <p class="subtitle">No judgement. Just an honest check-in.</p>
+
+  <label for="deadline">Upcoming deadline</label>
+  <input id="deadline" type="text" placeholder="e.g. Mathematics exam — Friday">
+
+  <label for="mood">How are you feeling?</label>
+  <select id="mood">
+    <option value="">Choose a mood</option>
+    <option>Focused</option>
+    <option>Motivated</option>
+    <option>Calm</option>
+    <option>Overwhelmed</option>
+    <option>Uncertain</option>
+    <option>Tired</option>
+    <option>Somewhere in between</option>
+  </select>
+</section>
+
+<section class="card">
+  <div class="section-number">03 / PERSONAL REFLECTIONS</div>
+  <h2 class="section-title">Take a moment.</h2>
+  <p class="subtitle">Rest is part of the process, not a failure of it.</p>
+
+  <label for="activity">What did you do during your break?</label>
+  <select id="activity">
+    <option value="">Choose an activity</option>
+    <option>Went for a walk</option>
+    <option>Listened to music</option>
+    <option>Spent time with family</option>
+    <option>Read something</option>
+    <option>Did absolutely nothing</option>
+    <option>Other</option>
+  </select>
+
+  <label for="customActivity">Something else? (optional)</label>
+  <input id="customActivity" type="text" placeholder="Describe your break...">
+
+  <label for="thoughts">What's on your mind?</label>
+  <textarea id="thoughts" placeholder="Write freely. This space is yours."></textarea>
+
+  <div class="button-row">
+    <button class="primary-btn" onclick="saveEntry()">Save today's reflection</button>
+    <button class="secondary-btn" onclick="clearForm()">Clear form</button>
+  </div>
+
+  <p class="music-status" id="saveStatus" aria-live="polite"></p>
+</section>
+
+<section class="card">
+  <div class="section-number">04 / YOUR JOURNAL ARCHIVE</div>
+  <h2 class="section-title">Pages from your journey.</h2>
+  <p class="subtitle">Your saved reflections, stored in this browser.</p>
+
+  <div id="journalEntries">
+    <p class="empty-state">Your journal is waiting for its first entry.</p>
+  </div>
+</section>
+
+<div class="quote">“Whatever happens, happens.”</div>
+
+<section class="card" id="soundtrack">
+  <div class="section-number">05 / THE SOUNDTRACK</div>
+  <h2 class="section-title">A moment of stillness.</h2>
+  <p class="subtitle">
+    Let the day slow down for a moment. Begin with a gentle chime,
+    then enter your own little pocket of time.
+  </p>
+
+  <div class="chime-area">
+    <button class="secondary-btn chime-start" id="musicChimeButton" onclick="startMusicExperience()">
+      ♫ Ring the wind chime
+    </button>
+    <p class="music-status" id="musicStatus" aria-live="polite">
+      The soundtrack will appear after the chime.
+    </p>
+  </div>
+
+  <div class="music-content" id="musicContent" hidden>
+
+    <div class="song-search-panel">
+      <h3>Your soundtrack.</h3>
+      <p class="subtitle">
+        A different dimension. A different moment.
+        Search for a song that belongs to this one.
+      </p>
+
+      <label for="songSearch">Song or artist</label>
+      <input
+        id="songSearch"
+        type="search"
+        placeholder="Type a song name or artist..."
+        autocomplete="off"
+        onkeydown="if (event.key === 'Enter') searchSong('youtube')"
+      >
+
+      <div class="music-panel">
+        <button class="secondary-btn" onclick="searchSong('youtube')">
+          ▶ Search YouTube Music
+        </button>
+        <button class="secondary-btn" onclick="searchSong('spotify')">
+          ♫ Search Spotify
+        </button>
+      </div>
+
+      <p class="suggestion-heading">A few suggestions</p>
+
+      <div class="suggestion-list">
+        <button class="song-suggestion" onclick="selectSong('Bhaja Govindam M. S. Subbulakshmi')">
+          Bhaja Govindam · M. S. Subbulakshmi
+        </button>
+
+        <button class="song-suggestion" onclick="selectSong('After Dark Mr.Kitty')">
+          After Dark · Mr.Kitty
+        </button>
+      </div>
+    </div>
+
+    <div class="featured-song">
+      <h3>Bhaja Govindam</h3>
+      <p class="subtitle">
+        M. S. Subbulakshmi<br>
+        A moment for reflection and devotion.
+      </p>
+
+      <div class="music-panel">
+        <a class="music-link"
+           href="https://music.youtube.com/search?q=Bhaja%20Govindam%20M%20S%20Subbulakshmi"
+           target="_blank"
+           rel="noopener noreferrer">
+          ▶ Listen on YouTube Music
+        </a>
+
+        <a class="music-link"
+           href="https://open.spotify.com/search/Bhaja%20Govindam%20M%20S%20Subbulakshmi"
+           target="_blank"
+           rel="noopener noreferrer">
+          ♫ Listen on Spotify
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  STILL. · REST. REFLECT. RETURN STRONGER.
+</footer>
+
+</div>
+
+<script>
+/* JOURNAL */
+
+const STORAGE_KEY = "stillJournalEntries";
+
+function getEntries() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(entries) ? entries : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveEntry() {
+  const entry = {
+    id: Date.now(),
+    date: new Date().toLocaleString(),
+    goal: document.getElementById("goal").value.trim(),
+    priority: document.getElementById("priority").value.trim(),
+    intention: document.getElementById("intention").value.trim(),
+    deadline: document.getElementById("deadline").value.trim(),
+    mood: document.getElementById("mood").value,
+    activity:
+      document.getElementById("customActivity").value.trim() ||
+      document.getElementById("activity").value,
+    thoughts: document.getElementById("thoughts").value.trim()
+  };
+
+  const hasContent = Object.entries(entry).some(
+    ([key, value]) => key !== "id" && key !== "date" && Boolean(value)
+  );
+
+  if (!hasContent) {
+    document.getElementById("saveStatus").textContent =
+      "Write something before saving your reflection.";
+    return;
+  }
+
+  const entries = getEntries();
+  entries.unshift(entry);
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    document.getElementById("saveStatus").textContent =
+      "Your reflection has been saved.";
+    renderEntries();
+    clearForm();
+  } catch {
+    document.getElementById("saveStatus").textContent =
+      "Could not save. Browser storage may be unavailable.";
+  }
+}
+
+function clearForm() {
+  [
+    "goal", "priority", "intention", "deadline",
+    "mood", "activity", "customActivity", "thoughts"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+}
+
+function renderEntries() {
+  const container = document.getElementById("journalEntries");
+  const entries = getEntries();
+
+  container.replaceChildren();
+
+  if (!entries.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-state";
+    empty.textContent = "Your journal is waiting for its first entry.";
+    container.appendChild(empty);
+    return;
+  }
+
+  entries.forEach(entry => {
+    const article = document.createElement("article");
+    article.className = "entry";
+
+    const date = document.createElement("div");
+    date.className = "entry-date";
+    date.textContent = entry.date || "Saved reflection";
+    article.appendChild(date);
+
+    const fields = [
+      ["Goal", entry.goal],
+      ["Priority", entry.priority],
+      ["Intention", entry.intention],
+      ["Deadline", entry.deadline],
+      ["Mood", entry.mood],
+      ["Break activity", entry.activity],
+      ["Thoughts", entry.thoughts]
+    ];
+
+    fields.forEach(([label, value]) => {
+      if (!value) return;
+
+      const p = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+
+      p.appendChild(strong);
+      p.appendChild(document.createTextNode(value));
+      article.appendChild(p);
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete-btn";
+    deleteButton.textContent = "Delete entry";
+    deleteButton.addEventListener("click", () => deleteEntry(entry.id));
+
+    article.appendChild(deleteButton);
+    container.appendChild(article);
+  });
+}
+
+function deleteEntry(id) {
+  const entries = getEntries().filter(entry => entry.id !== id);
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    renderEntries();
+  } catch {
+    alert("Could not update your journal storage.");
+  }
+}
+
+/* WIND CHIME */
+
+let audioContext = null;
+let chimeStarted = false;
+
+function getAudio() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+
+  if (!Audio) throw new Error("Audio unavailable");
+
+  if (!audioContext) audioContext = new Audio();
+
+  return audioContext;
+}
+
+async function playChime() {
+  const ctx = getAudio();
+
+  if (ctx.state === "suspended") {
+    await ctx.resume();
+  }
+
+  const notes = [523.25, 659.25, 783.99, 1046.50];
+
+  notes.forEach((frequency, index) => {
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const start = ctx.currentTime + index * 0.2;
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.8);
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + 1.9);
+  });
+}
+
+async function startMusicExperience() {
+  if (chimeStarted) return;
+
+  const button = document.getElementById("musicChimeButton");
+  const status = document.getElementById("musicStatus");
+  const musicContent = document.getElementById("musicContent");
+
+  button.disabled = true;
+  button.textContent = "♫ Let the chime ring...";
+
+  try {
+    await playChime();
+
+    status.textContent = "A moment of stillness...";
+
+    window.setTimeout(() => {
+      musicContent.hidden = false;
+      musicContent.classList.add("portal-active");
+
+      status.textContent = "Now, choose your soundtrack.";
+      button.textContent = "✓ Chime played";
+      chimeStarted = true;
+
+      musicContent.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }, 2400);
+
+  } catch {
+    button.disabled = false;
+    button.textContent = "♫ Ring the wind chime";
+    status.textContent = "Audio could not start. Please try again.";
+  }
+}
+
+/* MUSIC SEARCH */
+
+function selectSong(songName) {
+  const input = document.getElementById("songSearch");
+  input.value = songName;
+  input.focus();
+}
+
+function searchSong(platform) {
+  const input = document.getElementById("songSearch");
+  const song = input.value.trim();
+
+  if (!song) {
+    alert("Please enter a song name or choose a suggestion first.");
+    input.focus();
+    return;
+  }
+
+  const query = encodeURIComponent(song);
+
+  const urls = {
+    youtube: "https://music.youtube.com/search?q=" + query,
+    spotify: "https://open.spotify.com/search/" + query
+  };
+
+  if (!urls[platform]) return;
+
+  window.open(urls[platform], "_blank", "noopener,noreferrer");
+}
+
+/* STARTUP */
+
+renderEntries();
+</script>
+
+</body>
+</html>
